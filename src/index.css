@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #F7F3EC;
+    --paper-deep: #EDE5D8;
+    --studio-white: #FFFFFF;
+    --ink: #190E08;
+    --ink-muted: #5A4537;
+    --brand-roast: #5C2F0E;
+    --brass: #A66B32;
+    --rule: rgba(25, 14, 8, 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  html[dir='rtl'] {
+    font-family: 'IBM Plex Sans Arabic', 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Preserve joined Arabic script with strictly zero tracking */
+  [lang='ar'],
+  [dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
+
+  .font-serif-editorial {
+    font-family: 'Cormorant Garamond', 'IBM Plex Sans Arabic', Georgia, serif;
+  }
+
+  .font-arabic {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  .font-mono-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth hairline rule helpers */
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+.rule-all {
+  border: 1px solid var(--rule);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 54s linear infinite;
+}
+
+/* Crisp understated scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EDE5D8;
+}
+::-webkit-scrollbar-thumb {
+  background: #5C2F0E;
+}
